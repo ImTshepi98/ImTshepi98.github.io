@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tshepiso Promise Lewele | Data Analyst &amp; Business Intelligence</title>
+<meta name="description" content="Data Analyst and BI portfolio of Tshepiso Promise Lewele: SQL, Python, Power BI and Streamlit projects that turn raw data into business decisions.">
+<meta name="author" content="Tshepiso Promise Lewele">
+<meta name="theme-color" content="#0b1f3a">
+<link rel="canonical" href="https://imtshepi98.github.io/">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+
+<!-- Open Graph / Social sharing -->
+<meta property="og:title" content="Tshepiso Promise Lewele | Data Analyst &amp; Business Intelligence">
+<meta property="og:description" content="End-to-end analytics projects with SQL, Python, NLP and Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://imtshepi98.github.io/">
+<meta property="og:image" content="https://imtshepi98.github.io/assets/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tshepiso Promise Lewele | Data Analyst &amp; BI">
+<meta name="twitter:description" content="End-to-end analytics projects with SQL, Python, NLP and Power BI.">
+<meta name="twitter:image" content="https://imtshepi98.github.io/assets/profile.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --navy:#0b1f3a;
+  --navy2:#12305a;
+  --navy-deep:#08162a;
+  --surface:#0f2747;
+  --surface2:#143259;
+  --blue:#3b82f6;
+  --teal:#14b8a6;
+  --teal-light:#5eead4;
+  --text:#f1f5f9;
+  --muted:#b4c6de;
+  --line:rgba(255,255,255,.13);
+  --line-strong:rgba(94,234,212,.35);
+  --radius:16px;
+  --shadow:0 16px 40px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 85% -10%,rgba(29,78,216,.38) 0%,transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy-deep) 45%,var(--navy) 100%);
+  color:var(--text);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--teal-light);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:84px 0}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:800;letter-spacing:-.02em;color:#fff}
+.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-light);margin-bottom:8px}
+.lead{color:var(--muted);max-width:640px;margin-top:10px}
+.ico{width:18px;height:18px;flex:none;fill:currentColor}
+.ico.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:#042f2e;padding:8px 14px;border-radius:8px;z-index:100;font-weight:700}
+.skip:focus{left:8px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,31,58,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:box-shadow .2s ease,background .2s ease}
+nav.scrolled{background:rgba(8,22,42,.95);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.brand img{width:37px;height:37px;object-fit:contain;border-radius:8px}
+.brand span{color:var(--teal-light)}
+.links{display:flex;gap:24px;align-items:center;font-size:.92rem;font-weight:500;color:var(--muted)}
+.links a:hover,.links a.active{color:#fff}
+.links a.active:not(.btn){box-shadow:0 2px 0 var(--teal)}
+.menu-btn{display:none;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;width:42px;height:42px;color:#fff;cursor:pointer;place-items:center}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--teal),var(--blue))}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;transition:.2s;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--teal);color:#042f2e}
+.btn.primary:hover{background:#2dd4bf;transform:translateY(-1px)}
+.btn.ghost{border-color:rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45)}
+.btn.dark{background:var(--teal);color:#042f2e}
+.btn.dark:hover{background:#2dd4bf;transform:translateY(-1px)}
+.btn.line{border-color:var(--line);background:rgba(255,255,255,.05);color:#fff}
+.btn.line:hover{border-color:var(--teal-light);color:var(--teal-light);background:rgba(20,184,166,.1)}
+.nav .btn{padding:8px 16px;font-size:.88rem}
+
+/* HERO */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4ed8 0%,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:76px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0}
+.dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:20px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#c7d4e8;font-size:1.08rem;max-width:540px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{width:42px;height:42px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.25);color:#fff;transition:.2s}
+.social a:hover{background:rgba(255,255,255,.12);border-color:var(--teal-light);transform:translateY(-2px)}
+.profile-panel{display:flex;flex-direction:column;align-items:center;gap:16px}
+.profile-frame{width:min(100%,340px);aspect-ratio:4/5;padding:5px;border-radius:22px;background:linear-gradient(145deg,#5eead4,#2563eb,#93c5fd);box-shadow:0 24px 60px rgba(0,0,0,.38)}
+.profile-frame img{width:100%;height:100%;object-fit:cover;object-position:center 28%;border:3px solid var(--navy);border-radius:18px;background:#17345b}
+.profile-caption{display:flex;align-items:center;gap:9px;color:#dbeafe;font-size:.86rem;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 14px}
+
+/* METRICS */
+.metrics{margin-top:-38px;position:relative;z-index:5;padding:0}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.m{padding:26px 22px;text-align:center;border-right:1px solid var(--line)}
+.m:last-child{border:0}
+.m b{display:block;font-size:1.9rem;font-weight:800;color:#fff}
+.m span{font-size:.85rem;color:var(--muted)}
+
+/* PROJECTS */
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-top:36px}
+.proj-intro{padding:34px 36px 24px;border-bottom:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.04),transparent)}
+.media{background:linear-gradient(160deg,#08172c,#0d223f);padding:26px 32px;border-bottom:1px solid var(--line)}
+.frame{width:100%;border-radius:12px;overflow:hidden;background:#0a192f;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.bar2{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#102542;border-bottom:1px solid var(--line);font-size:.76rem;color:var(--muted)}
+.bar2 i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.bar2 span{margin-left:8px;background:rgba(8,22,42,.75);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
+.frame iframe{width:100%;height:520px;border:0;display:block;background:#fff}
+.frame img{width:100%;height:auto;max-height:560px;display:block;background:#0a192f;object-fit:contain}
+.proj-body{padding:30px 36px 36px}
+.proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.proj-title-block{max-width:660px}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;background:rgba(20,184,166,.16);border:1px solid rgba(94,234,212,.28);padding:4px 10px;border-radius:99px}
+.proj h3{font-size:1.55rem;font-weight:800;color:#fff;margin:12px 0 8px;letter-spacing:-.015em}
+.proj p{color:var(--muted);font-size:.98rem}
+.proj p strong{color:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:4px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}
+.res div{background:rgba(8,22,42,.6);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.res b{display:block;font-size:1.3rem;color:#fff;font-weight:800}
+.res span{font-size:.82rem;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+.pts{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.pts li{position:relative;padding-left:20px;font-size:.94rem;color:#cbd5e1;line-height:1.55}
+.pts li:before{content:"";position:absolute;left:0;top:.58em;width:8px;height:8px;border-radius:2px;background:var(--teal)}
+.pts code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84em;background:rgba(255,255,255,.1);color:#5eead4;padding:1px 6px;border-radius:4px}
+
+/* PROJECT STORYTELLING */
+.story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.story-card{padding:17px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(8,22,42,.55)}
+.story-card .story-label{display:block;margin-bottom:6px;color:var(--teal-light);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.story-card p{font-size:.9rem;line-height:1.6;color:#cbd5e1}
+.story-card strong{color:#fff}
+.about-note{margin-top:18px;padding:17px 19px;border-left:3px solid var(--teal);background:rgba(20,184,166,.1);border-radius:0 10px 10px 0;color:#e2e8f0;font-size:.94rem}
+@media(max-width:700px){.story-grid{grid-template-columns:1fr}}
+
+/* CHIPS WITH TOOL ICONS */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;font-weight:500;padding:5px 12px;border-radius:8px;background:rgba(255,255,255,.07);color:#e2e8f0;border:1px solid var(--line)}
+.chip .ti{width:15px;height:15px;object-fit:contain;filter:brightness(1.25)}
+
+/* ABOUT */
+#about{background:linear-gradient(180deg,rgba(18,48,90,.42),rgba(8,22,42,.42));border-block:1px solid var(--line)}
+.about{max-width:780px;margin-top:28px}
+.about p{color:#cbd5e1;margin-bottom:14px}
+.facts{display:grid;gap:12px;align-content:start}
+.fact{display:flex;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.fact .i{width:40px;height:40px;border-radius:10px;background:rgba(59,130,246,.2);border:1px solid rgba(96,165,250,.3);color:#93c5fd;display:grid;place-items:center;font-size:1.1rem;flex:none}
+.fact b{display:block;color:#fff;font-size:.95rem}
+.fact span{font-size:.86rem;color:var(--muted)}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.sk h4{font-size:.95rem;color:#fff;margin-bottom:12px;font-weight:700}
+
+/* CV + CONTACT */
+.cv{background:radial-gradient(600px 260px at 90% 10%,rgba(29,78,216,.42) 0%,transparent 70%),linear-gradient(160deg,var(--navy2),var(--surface));color:#fff;border:1px solid var(--line);border-radius:22px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cv h2{color:#fff}
+.cv p{color:#c7d4e8;margin-top:6px;max-width:520px}
+.cv .cta{margin-top:0}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.c{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:.2s;position:relative}
+.c:hover{border-color:var(--teal-light);transform:translateY(-2px);box-shadow:var(--shadow)}
+.c .i{width:42px;height:42px;border-radius:10px;background:rgba(20,184,166,.16);border:1px solid rgba(94,234,212,.3);color:var(--teal-light);display:grid;place-items:center;flex:none}
+.c b{display:block;color:#fff;font-size:.95rem}
+.c span{font-size:.84rem;color:var(--muted);word-break:break-all}
+.copy{margin-top:14px;font-size:.86rem;color:var(--muted);display:flex;align-items:center;gap:10px}
+.copy button{background:none;border:0;color:var(--teal-light);font:inherit;font-weight:600;cursor:pointer;padding:0;text-decoration:underline}
+#copyMsg{color:#5eead4;font-weight:600}
+
+/* FOOTER + TO TOP */
+footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);background:rgba(8,22,42,.6)}
+.top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.top.show{opacity:1;pointer-events:auto}
+.top:hover{background:var(--teal);color:#042f2e;border-color:var(--teal)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:900px){
+ .menu-btn{display:grid}
+ .links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--navy-deep);border-bottom:1px solid var(--line);padding:8px 24px 16px;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+ .links.open{display:flex}
+ .links a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .links a.btn{margin-top:12px;justify-content:center;border:0}
+ .hero{padding:64px 0 76px}
+ .hero-grid,.about{grid-template-columns:1fr}
+ .profile-panel{grid-row:1}
+ .profile-frame{width:min(58%,280px);min-width:210px}
+ .mgrid{grid-template-columns:repeat(2,1fr)}
+ .m:nth-child(2){border-right:0}
+ .m:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .skills,.contact{grid-template-columns:1fr}
+ .proj-intro,.proj-body,.cv{padding:26px}
+ .media{padding:20px}
+ .frame iframe{height:400px}
+ .pts{grid-template-columns:1fr}
+ section{padding:64px 0}
+}
+@media(max-width:520px){
+ .wrap{padding:0 18px}
+ .nav{height:60px}.links{top:60px}
+ .brand img{width:32px;height:32px}
+ .hero h1{font-size:2.35rem}
+ .hero p{font-size:1rem}
+ .profile-frame{width:min(72%,260px)}
+ .m{padding:20px 12px}.m b{font-size:1.55rem}.m span{font-size:.78rem}
+ .res{grid-template-columns:1fr}
+ .proj-intro,.proj-body{padding:22px 18px}
+ .media{padding:14px}
+ .frame iframe{height:320px}
+ .cv{padding:26px 22px}
+}
+@media print{nav,.top,.cta,.social,.copy{display:none}body,.hero{color:#000;background:#fff}.reveal{opacity:1;transform:none}}
+
+/* TIMELINE / EDUCATION & EXPERIENCE */
+.timeline{display:grid;gap:16px;margin-top:28px}
+.tcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.tcard:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 20px 44px rgba(0,0,0,.42)}
+.thead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.tcard h3{font-size:1.18rem;font-weight:700;color:#fff}
+.tmeta{font-size:.82rem;font-weight:600;color:var(--teal-light);background:rgba(20,184,166,.14);border:1px solid rgba(94,234,212,.28);padding:4px 12px;border-radius:99px;white-space:nowrap}
+.torg{font-size:.94rem;color:#cbd5e1;font-weight:500;margin-bottom:8px}
+.tcard p{color:var(--muted);font-size:.94rem}
+.tlist{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.tlist li{position:relative;padding-left:18px;font-size:.92rem;color:#cbd5e1}
+.tlist li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--teal)}
+
+/* CERTIFICATIONS & RECOGNITION */
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.cert-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .28s ease,border-color .28s ease}
+.cert-card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.cert-kind{display:inline-block;align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:4px 10px;border-radius:99px;color:#5eead4;background:rgba(20,184,166,.15);border:1px solid rgba(94,234,212,.28)}
+.cert-card h4{font-size:1.05rem;font-weight:700;color:#fff;line-height:1.35}
+.cert-org{font-size:.86rem;color:#cbd5e1;font-weight:500}
+.cert-card p{font-size:.89rem;color:var(--muted);line-height:1.55}
+
+/* GITHUB PAGES SAFE ANIMATIONS (CSS keyframes + IntersectionObserver) */
+@keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(52,211,153,.45)}50%{box-shadow:0 0 0 8px rgba(52,211,153,0)}}
+.profile-frame{animation:floatSlow 6.5s ease-in-out infinite}
+.dot{animation:pulseGlow 2.8s ease-in-out infinite}
+.mgrid .m,.sk,.fact,.c{transition:transform .25s ease,border-color .25s ease}
+.sk:hover,.fact:hover{transform:translateY(-2px);border-color:var(--line-strong)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){.cert-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.profile-frame,.dot{animation:none}}
+
+
+/* FINETUNE TOUCHUPS */
+.proj{transition:border-color .3s ease,box-shadow .3s ease}
+.proj:hover{border-color:rgba(94,234,212,.28);box-shadow:0 22px 52px rgba(0,0,0,.44)}
+.mgrid .m{position:relative;overflow:hidden}
+.mgrid .m:hover{background:rgba(255,255,255,.03)}
+.mgrid .m b{background:linear-gradient(180deg,#fff,#cbd5e1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cert-card,.tcard,.sk{position:relative}
+.cert-card:nth-child(2).reveal,.sk:nth-child(2).reveal{transition-delay:.07s}
+.cert-card:nth-child(3).reveal,.sk:nth-child(3).reveal{transition-delay:.14s}
+.tcard:nth-child(2).reveal{transition-delay:.08s}
+.tcard:nth-child(3).reveal{transition-delay:.16s}
+.about-note{box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.story-card{transition:border-color .25s ease,background .25s ease}
+.story-card:hover{border-color:var(--line-strong);background:rgba(15,39,71,.75)}
+.chip{transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.chip:hover{transform:translateY(-1px);border-color:rgba(94,234,212,.38);background:rgba(20,184,166,.12)}
+.res div{transition:border-color .25s ease,transform .25s ease}
+.res div:hover{border-color:rgba(94,234,212,.32);transform:translateY(-2px)}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gh" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></symbol>
+  <symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.05c.53-1 1.84-2.05 3.8-2.05 4.06 0 4.8 2.67 4.8 6.14v5.41h-4v-4.8c0-1.15-.02-2.62-1.6-2.62-1.6 0-1.85 1.25-1.85 2.54v4.88h-4z"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+</svg>
+
+<nav id="navbar">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><img src="assets/logo.png" alt="Tshepiso Lewele logo" width="37" height="37"><span>Tshepiso.</span>Lewele</a>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
+      <svg class="ico s"><use href="#menu"/></svg>
+    </button>
+
+    <div class="links" id="links">
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a class="btn dark" href="assets/Tshepiso_Lewele_CV.pdf" download><svg class="ico s"><use href="#dl"/></svg>CV</a>
+    </div>
+    <div class="progress" id="progress"></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><i class="dot"></i>Open to Data Analyst &amp; BI roles</span>
+
+      <h1>I turn raw data into <em>business decisions.</em></h1>
+
+      <p>I’m a Computer Science Honours graduand with a foundation in Physical Sciences, drawn to the questions hidden inside data. I use Python, SQL and visualisation to investigate those questions, test what the evidence really says, and turn the results into decisions people can use.</p>
+
+      <div class="cta">
+        <a class="btn primary" href="https://sa-banking-sentiment-analysis.streamlit.app" target="_blank" rel="noopener noreferrer"><svg class="ico s"><use href="#ext"/></svg>Explore the live dashboard</a>
+        <a class="btn ghost" href="#projects">View projects</a>
+        <a class="btn ghost" href="assets/Tshepiso_Lewele_CV.pdf" download><svg class="ico s"><use href="#dl"/></svg>Download CV</a>
+      </div>
+
+      <div class="social" aria-label="Social links">
+        <a href="https://www.linkedin.com/in/tshepiso-promise-lewele-797869263/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico"><use href="#in"/></svg></a>
+        <a href="https://github.com/ImTshepi98" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico"><use href="#gh"/></svg></a>
+        <a href="mailto:masterts.lewele98@gmail.com" aria-label="Email"><svg class="ico s"><use href="#mail"/></svg></a>
+      </div>
+    </div>
+
+    <div class="profile-panel">
+      <div class="profile-frame">
+        <img src="assets/profile.jpg" alt="Portrait of Tshepiso Promise Lewele" fetchpriority="high" decoding="async">
+      </div>
+      <div class="profile-caption"><i class="dot"></i>Data Analytics &amp; Business Intelligence</div>
+    </div>
+  </div>
+</header>
+
+<section class="metrics" aria-label="Portfolio highlights">
+  <div class="wrap">
+    <div class="mgrid">
+      <div class="m"><b>6,400+</b><span>Records analysed</span></div>
+      <div class="m"><b>2</b><span>End-to-end projects</span></div>
+      <div class="m"><b>1</b><span>Live public dashboard</span></div>
+      <div class="m"><b>DP-900</b><span>Azure Data Fundamentals</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="eyebrow">Featured work</div>
+    <h2>Turning business questions into evidence</h2>
+    <p class="lead">I approach each project as an investigation: understand the decision at stake, examine the data, test the patterns and communicate what the findings mean in practice.</p>
+
+    <!-- PROJECT 1 -->
+    <article class="proj reveal">
+      <div class="proj-intro">
+        <div class="proj-head">
+          <div class="proj-title-block">
+            <span class="tag">Live dashboard</span>
+            <h3>South African Mobile Banking Benchmarking</h3>
+            <p><strong>The question:</strong> If a new challenger bank entered South Africa, what would it need to get right to earn customers’ trust? I examined 2,500 public Google Play reviews across five banking-app cohorts to understand what customers value, where their experiences break down, and which pain points create an opportunity for a new entrant. The goal was not simply to score the apps, but to turn customer feedback into a practical launch playbook.</p>
+          </div>
+
+          <div class="actions">
+            <a class="btn dark" href="https://sa-banking-sentiment-analysis.streamlit.app" target="_blank" rel="noopener noreferrer"><svg class="ico s"><use href="#ext"/></svg>Open dashboard</a>
+            <a class="btn line" href="https://github.com/ImTshepi98/sa-banking-sentiment" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#gh"/></svg>Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="media">
+        <div class="frame">
+          <div class="bar2"><i></i><i></i><i></i><span>sa-banking-sentiment-analysis.streamlit.app</span></div>
+          <iframe src="https://sa-banking-sentiment-analysis.streamlit.app/?embed=true" title="Live Streamlit dashboard preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </div>
+
+      <div class="proj-body">
+        <div class="story-grid" aria-label="Project investigation">
+          <div class="story-card"><span class="story-label">The business question</span><p>What should a new challenger bank prioritise if it wants to earn trust in South Africa’s mobile-banking market?</p></div>
+          <div class="story-card"><span class="story-label">How I investigated it</span><p>I collected public app reviews, organised them into a four-table MySQL schema, then combined sentiment scoring, cohort comparisons and topic modelling to examine customer experience.</p></div>
+          <div class="story-card"><span class="story-label">What the evidence showed</span><p>The five cohorts differed in customer ratings, while <strong>164 rating-text mismatches</strong> highlighted cases where the written review and star score told different stories. Login, compatibility and post-update problems emerged as recurring themes.</p></div>
+          <div class="story-card"><span class="story-label">Why it matters</span><p>The analysis turns customer feedback into practical launch considerations, including a proposed crash-free-session guardrail of at least <strong>99.5%</strong> and a focus on reliability issues that can undermine trust.</p></div>
+        </div>
+
+        <div class="res">
+          <div><b>2,500</b><span>Reviews across 5 cohorts</span></div>
+          <div><b>3.55</b><span>Lowest rating (Bank D) vs 4.22 best</span></div>
+          <div><b>164</b><span>Rating-text mismatches flagged</span></div>
+        </div>
+
+        <ul class="pts">
+          <li>Collected reviews with <code>google-play-scraper</code>, stored in a four-table MySQL schema with zero orphan records.</li>
+          <li>Scored sentiment with VADER and tested cohort differences with permutation tests and bootstrap confidence intervals.</li>
+          <li>Used TF-IDF + NMF topic modelling to surface login, compatibility and post-update failures.</li>
+          <li>Proposed launch guardrails, such as crash-free sessions of at least 99.5%.</li>
+        </ul>
+
+        <div class="chips">
+          <span class="chip" data-i="python">Python</span>
+          <span class="chip" data-i="mysql">MySQL</span>
+          <span class="chip">NLP</span>
+          <span class="chip">Statistics</span>
+          <span class="chip" data-i="streamlit">Streamlit</span>
+          <span class="chip" data-i="plotly">Plotly</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 2 -->
+    <article class="proj reveal">
+      <div class="proj-intro">
+        <div class="proj-head">
+          <div class="proj-title-block">
+            <span class="tag">Power BI</span>
+            <h3>Customer Shopping Behavior &amp; Loyalty Analytics</h3>
+            <p><strong>The question:</strong> Where can a retailer build stronger customer loyalty without giving away margin unnecessarily? Using 3,900 transactions, I explored repeat-purchase behaviour, loyalty-programme participation and discount performance. I focused on translating those patterns into specific opportunities for retention and more disciplined promotions.</p>
+          </div>
+
+          <div class="actions">
+            <a class="btn line" href="https://github.com/ImTshepi98/customer-shopping-behavior-analysis" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#gh"/></svg>Source code</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="media">
+        <div class="frame">
+          <div class="bar2"><i></i><i></i><i></i><span>Power BI dashboard walkthrough</span></div>
+          <img src="assets/dashboard_overview.gif" alt="Animated walkthrough of the retail Power BI dashboard" loading="lazy" decoding="async">
+        </div>
+      </div>
+
+      <div class="proj-body">
+        <div class="story-grid" aria-label="Project investigation">
+          <div class="story-card"><span class="story-label">The business question</span><p>Where can a retailer strengthen customer loyalty, and how can it use promotions without relying on blanket discounting?</p></div>
+          <div class="story-card"><span class="story-label">How I investigated it</span><p>I built a reproducible Python ETL workflow, queried the transaction data in MySQL and examined repeat purchasing, loyalty participation and discounted-order behaviour.</p></div>
+          <div class="story-card"><span class="story-label">What the evidence showed</span><p><strong>72.4% of repeat buyers</strong> were not enrolled in the loyalty scheme, and 839 discounted orders were above the average order value; two patterns worth investigating when designing retention and promotion strategies.</p></div>
+          <div class="story-card"><span class="story-label">Why it matters</span><p>The recommendations focus on targeted subscription offers after the fifth purchase and tiered promotions with a <strong>$65+ minimum-spend threshold</strong>, rather than treating every customer or order the same way.</p></div>
+        </div>
+
+        <div class="res">
+          <div><b>$233K</b><span>Recorded revenue</span></div>
+          <div><b>72.4%</b><span>Repeat buyers not in loyalty scheme</span></div>
+          <div><b>839</b><span>Discounted orders above average value</span></div>
+        </div>
+
+        <ul class="pts">
+          <li>Built a reproducible Python ETL pipeline and 10 MySQL queries using CTEs, CASE statements and window functions.</li>
+          <li>Recommended subscription offers after the fifth purchase, targeting 35 to 40% adoption.</li>
+          <li>Suggested tiered promotions with a $65+ minimum-spend threshold.</li>
+        </ul>
+
+        <div class="chips">
+          <span class="chip" data-i="python">Python</span>
+          <span class="chip" data-i="mysql">MySQL</span>
+          <span class="chip" data-i="powerbi">Power BI</span>
+          <span class="chip" data-i="microsoftexcel">Excel</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="actions" style="margin-top:28px">
+      <a class="btn line" href="https://github.com/ImTshepi98?tab=repositories" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#gh"/></svg>See all repositories</a>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="eyebrow">Education</div>
+    <h2>Academic foundation</h2>
+    <p class="lead">Grounded in Computer Science, Physical Sciences, and quantitative problem solving.</p>
+
+    <div class="timeline">
+      <article class="tcard reveal">
+        <div class="thead">
+          <h3>Bachelor of Science Honours in Computer Science</h3>
+          <span class="tmeta">Feb 2026 – Dec 2026</span>
+        </div>
+        <div class="torg">Sol Plaatje University</div>
+        <p>Modules: Machine Learning, Advanced Algorithm Analysis and Applications, Software Engineering, Computer Security, Research Design and Methodology, and Research Project (3D brain tumour detection and segmentation with deep learning and 3D Grad-CAM++).</p>
+      </article>
+
+      <article class="tcard reveal">
+        <div class="thead">
+          <h3>Bachelor of Science in Physical Sciences</h3>
+          <span class="tmeta">Completed Dec 2025</span>
+        </div>
+        <div class="torg">Sol Plaatje University</div>
+        <p>Majoring in Computer Science and Physics, building analytical modelling, numerical reasoning, and experimental discipline.</p>
+      </article>
+
+      <article class="tcard reveal">
+        <div class="thead">
+          <h3>National Senior Certificate (Matric), Bachelor Pass</h3>
+          <span class="tmeta">Bachelor Pass</span>
+        </div>
+        <div class="torg">Erasmus Monareng Secondary School</div>
+        <p>Obtained a Bachelor Pass supporting university entrance into science and computing degree programmes.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Experience &amp; Credentials</div>
+    <h2>Tutorship, certifications &amp; recognition</h2>
+    <p class="lead">Academic mentorship alongside verified technical credentials and national programme selection.</p>
+
+    <div class="timeline">
+      <article class="tcard reveal">
+        <div class="thead">
+          <h3>Academic Tutor — Physics</h3>
+          <span class="tmeta">Feb 2025 – Dec 2025</span>
+        </div>
+        <div class="torg">Centre for Teaching, Learning and Programme Development (CTLPD), Sol Plaatje University</div>
+        <ul class="tlist">
+          <li>Supported first-year students in Mechanics and Thermal Physics using structured problem walkthroughs, curated videos, and custom HTML visual illustrations.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="eyebrow" style="margin-top:44px">Certifications &amp; Recognition</div>
+    <div class="cert-grid">
+      <article class="cert-card reveal">
+        <span class="cert-kind">Certification</span>
+        <h4>Microsoft Certified: Azure Data Fundamentals (DP-900)</h4>
+        <div class="cert-org">Microsoft</div>
+        <p>Core cloud data concepts, relational and non-relational workloads, and analytics fundamentals on Microsoft Azure.</p>
+      </article>
+
+      <article class="cert-card reveal">
+        <span class="cert-kind">Certification</span>
+        <h4>MATLAB</h4>
+        <div class="cert-org">Numerical Computing &amp; Analysis</div>
+        <p>Mathematical computing, matrix operations, signal/data exploration, and technical visualisation.</p>
+      </article>
+
+      <article class="cert-card reveal">
+        <span class="cert-kind">Recognition</span>
+        <h4>NASSP Winter School (2025)</h4>
+        <div class="cert-org">South African Astronomical Observatory (SAAO), Cape Town &amp; Sutherland</div>
+        <p>Selected as one of 20 students nationwide for the National Astrophysics and Space Science Programme (NASSP) Winter School. Applied Python to analyze real astronomical datasets and presented key analytical findings to peers and researchers.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">About me</div>
+    <h2>Curiosity first. Evidence always.</h2>
+
+    <div class="about">
+      <div>
+        <p>My route into analytics has been shaped by two complementary disciplines. Physical Sciences taught me to be curious about how things work and to look for explanations that can be tested. Computer Science gave me the tools to work with data, build repeatable processes and approach problems systematically.</p>
+        <p>That combination influences how I work today. I enjoy starting with an open-ended question, getting close to the data, and working out which patterns are meaningful rather than just interesting. Whether I’m querying a database, analysing customer feedback or building a dashboard, I want the work to be rigorous, understandable and useful to the person making a decision.</p>
+        <p>I’m particularly interested in the space between analysis and action: using evidence to understand customers, improve services and help organisations make better decisions. I’m looking for a graduate Data Analyst or Business Intelligence Analyst opportunity where I can keep learning while contributing that mindset.</p>
+        <div class="about-note"><strong>What motivates my work:</strong> I like the process of moving from an unclear question to a defensible answer—being curious enough to explore, disciplined enough to test assumptions, and clear enough to explain what the findings mean.</div>
+
+        <div class="actions" style="margin-top:20px">
+          <a class="btn dark" href="#contact">Get in touch</a>
+          <a class="btn line" href="https://www.linkedin.com/in/tshepiso-promise-lewele-797869263/" target="_blank" rel="noopener noreferrer"><svg class="ico"><use href="#in"/></svg>View LinkedIn</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Skills &amp; tools</div>
+    <h2>Tools I use to move from question to insight</h2>
+
+    <div class="skills">
+      <div class="sk reveal">
+        <h4>Programming &amp; data</h4>
+        <div class="chips">
+          <span class="chip" data-i="python">Python</span>
+          <span class="chip" data-i="pandas">Pandas</span>
+          <span class="chip" data-i="numpy">NumPy</span>
+          <span class="chip" data-i="sqlalchemy">SQLAlchemy</span>
+          <span class="chip" data-i="cplusplus">C++</span>
+        </div>
+      </div>
+
+      <div class="sk reveal">
+        <h4>Databases &amp; SQL</h4>
+        <div class="chips">
+          <span class="chip" data-i="mysql">MySQL</span>
+          <span class="chip" data-i="postgresql">PostgreSQL</span>
+          <span class="chip">CTEs</span>
+          <span class="chip">Window functions</span>
+          <span class="chip">Schema design</span>
+        </div>
+      </div>
+
+      <div class="sk reveal">
+        <h4>BI &amp; visualisation</h4>
+        <div class="chips">
+          <span class="chip" data-i="powerbi">Power BI</span>
+          <span class="chip">DAX</span>
+          <span class="chip">Power Query</span>
+          <span class="chip" data-i="streamlit">Streamlit</span>
+          <span class="chip" data-i="plotly">Plotly</span>
+          <span class="chip" data-i="microsoftexcel">Excel</span>
+        </div>
+      </div>
+
+      <div class="sk reveal">
+        <h4>NLP &amp; statistics</h4>
+        <div class="chips">
+          <span class="chip">VADER</span>
+          <span class="chip">TF-IDF</span>
+          <span class="chip">NMF topic modelling</span>
+          <span class="chip">Permutation tests</span>
+          <span class="chip">Confidence intervals</span>
+        </div>
+      </div>
+
+      <div class="sk reveal">
+        <h4>Cloud &amp; tooling</h4>
+        <div class="chips">
+          <span class="chip" data-i="microsoftazure">Azure (DP-900)</span>
+          <span class="chip" data-i="docker">Docker</span>
+          <span class="chip" data-i="git">Git</span>
+          <span class="chip" data-i="github">GitHub</span>
+          <span class="chip" data-i="linux">Linux</span>
+          <span class="chip" data-i="jupyter">Jupyter</span>
+        </div>
+      </div>
+
+      <div class="sk reveal">
+        <h4>Business skills</h4>
+        <div class="chips">
+          <span class="chip">KPI development</span>
+          <span class="chip">EDA</span>
+          <span class="chip">Stakeholder reporting</span>
+          <span class="chip">Data storytelling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px">
+  <div class="wrap">
+    <div class="cv reveal">
+      <div>
+        <h2>Let’s work together</h2>
+        <p>Download my CV for the full picture, or get in touch directly. I’m available for graduate Data Analyst and BI roles.</p>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="assets/Tshepiso_Lewele_CV.pdf" download><svg class="ico s"><use href="#dl"/></svg>Download CV (PDF)</a>
+        <a class="btn ghost" href="mailto:masterts.lewele98@gmail.com?subject=Opportunity%20for%20Data%20Analyst%20role"><svg class="ico s"><use href="#mail"/></svg>Email me</a>
+      </div>
+    </div>
+
+    <div class="contact">
+      <a class="c" href="mailto:masterts.lewele98@gmail.com">
+        <div class="i"><svg class="ico s"><use href="#mail"/></svg></div>
+        <div><b>Email</b><span>masterts.lewele98@gmail.com</span></div>
+      </a>
+
+      <a class="c" href="https://github.com/ImTshepi98" target="_blank" rel="noopener noreferrer">
+        <div class="i"><svg class="ico"><use href="#gh"/></svg></div>
+        <div><b>GitHub</b><span>github.com/ImTshepi98</span></div>
+      </a>
+
+      <a class="c" href="https://www.linkedin.com/in/tshepiso-promise-lewele-797869263/" target="_blank" rel="noopener noreferrer">
+        <div class="i"><svg class="ico"><use href="#in"/></svg></div>
+        <div><b>LinkedIn</b><span>Tshepiso Promise Lewele</span></div>
+      </a>
+    </div>
+
+    <p class="copy"><button type="button" id="copyEmail">Copy email address</button> <span id="copyMsg" role="status" aria-live="polite"></span></p>
+  </div>
+</section>
+
+<footer>
+  © <span id="y"></span> Tshepiso Promise Lewele. Built with HTML and CSS, hosted on GitHub Pages.
+</footer>
+
+<button class="top" id="toTop" type="button" aria-label="Back to top"><svg class="ico s"><use href="#up"/></svg></button>
+
+<script>
+document.getElementById('y').textContent = new Date().getFullYear();
+
+/* Tool icons from Simple Icons; falls back cleanly to text if offline */
+document.querySelectorAll('.chip[data-i]').forEach(function(c){
+  var img = new Image();
+  img.className = 'ti';
+  img.alt = '';
+  img.loading = 'lazy';
+  img.onerror = function(){ img.remove(); };
+  img.src = 'https://cdn.simpleicons.org/' + c.dataset.i;
+  c.insertBefore(img, c.firstChild);
+});
+
+/* Mobile menu */
+var menuBtn = document.getElementById('menuBtn');
+var links = document.getElementById('links');
+menuBtn.addEventListener('click', function(){
+  var open = links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+links.addEventListener('click', function(e){
+  if (e.target.closest('a')) {
+    links.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+});
+
+/* Scroll progress, sticky nav shadow, back-to-top, active link */
+var navbar = document.getElementById('navbar');
+var bar = document.getElementById('progress');
+var toTop = document.getElementById('toTop');
+var secs = ['projects','education','experience','about','skills','contact'].map(function(id){ return document.getElementById(id); });
+
+function onScroll(){
+  var h = document.documentElement;
+  var max = h.scrollHeight - h.clientHeight;
+  bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + '%';
+  navbar.classList.toggle('scrolled', h.scrollTop > 10);
+  toTop.classList.toggle('show', h.scrollTop > 600);
+  var cur = '';
+  secs.forEach(function(s){
+    if (s && s.getBoundingClientRect().top < 140) cur = s.id;
+  });
+  links.querySelectorAll('a:not(.btn)').forEach(function(a){
+    a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+  });
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+toTop.addEventListener('click', function(){
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* Copy email */
+document.getElementById('copyEmail').addEventListener('click', function(){
+  var msg = document.getElementById('copyMsg');
+  function done(t){
+    msg.textContent = t;
+    setTimeout(function(){ msg.textContent = ''; }, 2500);
+  }
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText('masterts.lewele98@gmail.com').then(
+      function(){ done('Copied to clipboard.'); },
+      function(){ done('Copy failed. Select the address above instead.'); }
+    );
+  } else {
+    done('Copy not supported. Select the address above instead.');
+  }
+});
+
+/* Reveal on scroll */
+var els = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.08});
+  els.forEach(function(el){ io.observe(el); });
+} else {
+  els.forEach(function(el){ el.classList.add('on'); });
+}
+</script>
+</body>
+</html>
