@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tshepiso Promise Lewele | Data Analyst &amp; Business Intelligence</title>
-<meta name="description" content="Data Analyst and BI portfolio of Tshepiso Promise Lewele: SQL, Python, Power BI and Streamlit projects that turn raw data into business decisions.">
+<meta name="description" content="Tshepiso Promise Lewele is a data analytics and business intelligence graduate building practical projects with Python, SQL, Power BI and Streamlit.">
 <meta name="author" content="Tshepiso Promise Lewele">
 <meta name="theme-color" content="#0b1f3a">
 <link rel="canonical" href="https://imtshepi98.github.io/">
@@ -14,13 +14,13 @@
 
 <!-- Open Graph / Social sharing -->
 <meta property="og:title" content="Tshepiso Promise Lewele | Data Analyst &amp; Business Intelligence">
-<meta property="og:description" content="End-to-end analytics projects with SQL, Python, NLP and Power BI.">
+<meta property="og:description" content="Meet Tshepiso Promise Lewele: data analytics projects, practical problem-solving and continuous technical development.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://imtshepi98.github.io/">
 <meta property="og:image" content="https://imtshepi98.github.io/assets/profile.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tshepiso Promise Lewele | Data Analyst &amp; BI">
-<meta name="twitter:description" content="End-to-end analytics projects with SQL, Python, NLP and Power BI.">
+<meta name="twitter:description" content="Data analytics projects, practical problem-solving and continuous technical development.">
 <meta name="twitter:image" content="https://imtshepi98.github.io/assets/profile.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,6 +74,7 @@ nav.scrolled{background:rgba(8,22,42,.95);box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;color:#fff;letter-spacing:-.01em}
 .brand img{width:37px;height:37px;object-fit:contain;border-radius:8px}
 .brand span{color:var(--teal-light)}
+.brand{font-size:.92rem;white-space:nowrap}
 .links{display:flex;gap:24px;align-items:center;font-size:.92rem;font-weight:500;color:var(--muted)}
 .links a:hover,.links a.active{color:#fff}
 .links a.active:not(.btn){box-shadow:0 2px 0 var(--teal)}
@@ -93,9 +94,15 @@ nav.scrolled{background:rgba(8,22,42,.95);box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .nav .btn{padding:8px 16px;font-size:.88rem}
 
 /* HERO */
-.hero{background:radial-gradient(1200px 500px at 85% -10%,#1d4ed8 0%,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:76px 0 84px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,#1d4ed8 0%,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:76px 0 84px}
+.hero::after{content:"";position:absolute;z-index:-1;width:360px;height:360px;right:-110px;bottom:-190px;border-radius:50%;background:radial-gradient(circle,rgba(94,234,212,.16),rgba(59,130,246,.05) 48%,transparent 72%);animation:heroDrift 12s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translate3d(0,0,0) scale(.94)}to{transform:translate3d(-34px,-24px,0) scale(1.08)}}
+.hero-grid{position:relative;z-index:1}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#e2e8f0}
+.availability{margin-top:17px;display:inline-flex;align-items:flex-start;gap:9px;max-width:590px;padding:11px 14px;border:1px solid rgba(94,234,212,.3);border-radius:12px;background:rgba(20,184,166,.09);color:#d8fff8;font-size:.91rem;line-height:1.5}
+.availability .dot{margin-top:6px;flex:none}
+.hero-tagline{margin-top:14px!important;color:#e2e8f0!important;font-size:1.13rem!important;font-weight:650;letter-spacing:-.01em}
 .dot{width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
 .hero h1{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin:20px 0 16px}
 .hero h1 em{font-style:normal;background:linear-gradient(90deg,#5eead4,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -126,6 +133,8 @@ nav.scrolled{background:rgba(8,22,42,.95);box-shadow:0 6px 24px rgba(0,0,0,.3)}
 .bar2 i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
 .bar2 span{margin-left:8px;background:rgba(8,22,42,.75);border:1px solid var(--line);border-radius:6px;padding:3px 10px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cbd5e1}
 .frame iframe{width:100%;height:520px;border:0;display:block;background:#fff}
+.embed-note{margin:12px 2px 0;color:var(--muted);font-size:.82rem}
+.embed-note a{color:var(--teal-light);text-decoration:underline;text-underline-offset:3px}
 .frame img{width:100%;height:auto;max-height:560px;display:block;background:#0a192f;object-fit:contain}
 .proj-body{padding:30px 36px 36px}
 .proj-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
@@ -170,6 +179,20 @@ nav.scrolled{background:rgba(8,22,42,.95);box-shadow:0 6px 24px rgba(0,0,0,.3)}
 
 /* SKILLS */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:32px}
+.development-panel{margin-top:30px;padding:28px;border:1px solid var(--line-strong);border-radius:18px;background:linear-gradient(145deg,rgba(20,184,166,.09),rgba(15,39,71,.88) 45%,rgba(8,22,42,.78));box-shadow:var(--shadow)}
+.development-heading{max-width:760px}
+.development-heading h3{margin:12px 0 8px;color:#fff;font-size:1.35rem;letter-spacing:-.02em}
+.development-heading p{color:var(--muted);font-size:.94rem}
+.development-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.development-card{padding:17px;border-radius:12px;border:1px solid var(--line);background:rgba(8,22,42,.56);transition:transform .25s ease,border-color .25s ease}
+.development-card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+.dev-index{display:block;color:var(--teal-light);font-size:.68rem;font-weight:800;letter-spacing:.12em}
+.development-card h4{margin:9px 0 6px;color:#fff;font-size:.96rem}
+.development-card p{color:var(--muted);font-size:.84rem;line-height:1.55}
+.development-footer{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:.83rem}
+.development-footer span{display:inline-flex;align-items:center;gap:9px;color:#dbeafe}
+.development-footer .dot{width:7px;height:7px}
+.development-footer a{color:var(--teal-light);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .sk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
 .sk h4{font-size:.95rem;color:#fff;margin-bottom:12px;font-weight:700}
 
@@ -196,7 +219,7 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 
 .reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
 .reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.hero::after{animation:none}}
 
 @media(max-width:900px){
  .menu-btn{display:grid}
@@ -265,8 +288,12 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 .sk:hover,.fact:hover{transform:translateY(-2px);border-color:var(--line-strong)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1)}
 .reveal.on{opacity:1;transform:none}
-@media(max-width:900px){.cert-grid{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.profile-frame,.dot{animation:none}}
+@media(max-width:900px){.cert-grid{grid-template-columns:1fr}.development-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.profile-frame,.dot,.hero::after{animation:none}}
+/* Subtle pointer-following accent: decorative only, never replaces the system cursor. */
+.cursor-aura{position:fixed;left:-40px;top:-40px;width:20px;height:20px;border:1px solid rgba(94,234,212,.7);border-radius:50%;background:rgba(20,184,166,.08);box-shadow:0 0 22px rgba(20,184,166,.18);pointer-events:none;z-index:1000;opacity:0;transform:translate(-50%,-50%);transition:opacity .2s ease,left .11s ease-out,top .11s ease-out}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body:hover .cursor-aura{opacity:1}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-aura{display:none}}
 
 
 /* FINETUNE TOUCHUPS */
@@ -305,7 +332,7 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 
 <nav id="navbar">
   <div class="wrap nav">
-    <a href="#top" class="brand"><img src="assets/logo.png" alt="Tshepiso Lewele logo" width="37" height="37"><span>Tshepiso.</span>Lewele</a>
+    <a href="#top" class="brand" aria-label="Tshepiso Promise Lewele — home"><img src="assets/logo.png" alt="" width="37" height="37"><span>Tshepiso Promise Lewele</span></a>
 
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links">
       <svg class="ico s"><use href="#menu"/></svg>
@@ -327,11 +354,12 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
-      <span class="badge"><i class="dot"></i>Open to Data Analyst &amp; BI roles</span>
+      <span class="badge"><i class="dot"></i>Open to opportunities</span>
 
-      <h1>I turn raw data into <em>business decisions.</em></h1>
-
-      <p>I’m a Computer Science Honours graduand with a foundation in Physical Sciences, drawn to the questions hidden inside data. I use Python, SQL and visualisation to investigate those questions, test what the evidence really says, and turn the results into decisions people can use.</p>
+      <h1>Hi, I’m <em>Tshepiso Promise Lewele.</em></h1>
+      <p class="hero-tagline">I turn raw data into meaningful business decisions.</p>
+      <p>I’m a Computer Science Honours graduand with a foundation in Physical Sciences. I use Python, SQL and data visualisation to investigate real questions, test what the evidence says, and communicate insights people can act on.</p>
+      <div class="availability"><i class="dot"></i><span><strong>Currently open to Data Analyst and Business Intelligence Analyst roles, as well as technology graduate programmes.</strong></span></div>
 
       <div class="cta">
         <a class="btn primary" href="https://sa-banking-sentiment-analysis.streamlit.app" target="_blank" rel="noopener noreferrer"><svg class="ico s"><use href="#ext"/></svg>Explore the live dashboard</a>
@@ -392,8 +420,9 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
       <div class="media">
         <div class="frame">
           <div class="bar2"><i></i><i></i><i></i><span>sa-banking-sentiment-analysis.streamlit.app</span></div>
-          <iframe src="https://sa-banking-sentiment-analysis.streamlit.app/?embed=true" title="Live Streamlit dashboard preview" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe src="https://sa-banking-sentiment-analysis.streamlit.app/?embed=true" title="Live Streamlit dashboard preview" loading="eager" referrerpolicy="no-referrer"></iframe>
         </div>
+        <p class="embed-note">The live preview is loaded directly from Streamlit. If it takes a moment to appear, <a href="https://sa-banking-sentiment-analysis.streamlit.app" target="_blank" rel="noopener noreferrer">open the interactive dashboard in a new tab</a>.</p>
       </div>
 
       <div class="proj-body">
@@ -595,6 +624,32 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
     <div class="eyebrow">Skills &amp; tools</div>
     <h2>Tools I use to move from question to insight</h2>
 
+    <div class="development-panel reveal">
+      <div class="development-heading">
+        <span class="tag">Continuous development</span>
+        <h3>Learning, building, improving.</h3>
+        <p>I treat my skills as a work in progress. I keep learning by applying concepts in practical projects, reviewing what can be improved, and documenting the results so each project becomes a stronger piece of work.</p>
+      </div>
+      <div class="development-grid">
+        <article class="development-card">
+          <span class="dev-index">01 / PRACTISE</span>
+          <h4>Strengthen the foundations</h4>
+          <p>Keep developing Python, SQL, data preparation and statistical reasoning through hands-on analysis and repeatable workflows.</p>
+        </article>
+        <article class="development-card">
+          <span class="dev-index">02 / BUILD</span>
+          <h4>Make insights usable</h4>
+          <p>Improve how I turn analysis into clear Power BI and Streamlit experiences, with better explanations and decision-focused visualisations.</p>
+        </article>
+        <article class="development-card">
+          <span class="dev-index">03 / EXPAND</span>
+          <h4>Broaden my technical range</h4>
+          <p>Build on my Azure Data Fundamentals knowledge and Computer Science background while exploring cloud data concepts and machine-learning applications.</p>
+        </article>
+      </div>
+      <div class="development-footer"><span><i class="dot"></i>Learning through practical work, iteration and feedback</span><a href="https://github.com/ImTshepi98?tab=repositories" target="_blank" rel="noopener noreferrer">Follow my work on GitHub <span aria-hidden="true">↗</span></a></div>
+    </div>
+
     <div class="skills">
       <div class="sk reveal">
         <h4>Programming &amp; data</h4>
@@ -671,7 +726,7 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
     <div class="cv reveal">
       <div>
         <h2>Let’s work together</h2>
-        <p>Download my CV for the full picture, or get in touch directly. I’m available for graduate Data Analyst and BI roles.</p>
+        <p>Download my CV for the full picture, or get in touch directly. I’m currently open to Data Analyst, Business Intelligence Analyst, and technology graduate programme opportunities.</p>
       </div>
 
       <div class="cta">
@@ -702,10 +757,11 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 </section>
 
 <footer>
-  © <span id="y"></span> Tshepiso Promise Lewele. Built with HTML and CSS, hosted on GitHub Pages.
+  © <span id="y"></span> Tshepiso Promise Lewele. Built with HTML, CSS and lightweight JavaScript; hosted on GitHub Pages.
 </footer>
 
 <button class="top" id="toTop" type="button" aria-label="Back to top"><svg class="ico s"><use href="#up"/></svg></button>
+<div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
 
 <script>
 document.getElementById('y').textContent = new Date().getFullYear();
@@ -778,6 +834,15 @@ document.getElementById('copyEmail').addEventListener('click', function(){
     done('Copy not supported. Select the address above instead.');
   }
 });
+
+/* Decorative cursor accent for mouse/trackpad users; disabled for touch and reduced motion. */
+var cursorAura = document.getElementById('cursorAura');
+if (cursorAura && window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  document.addEventListener('pointermove', function(e){
+    cursorAura.style.left = e.clientX + 'px';
+    cursorAura.style.top = e.clientY + 'px';
+  }, {passive:true});
+}
 
 /* Reveal on scroll */
 var els = document.querySelectorAll('.reveal');
