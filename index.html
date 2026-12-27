@@ -386,7 +386,7 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 <section class="metrics" aria-label="Portfolio highlights">
   <div class="wrap">
     <div class="mgrid">
-      <div class="m"><b>6,400+</b><span>Records analysed</span></div>
+      <div class="m"><b>103,900+</b><span>Records analysed</span></div>
       <div class="m"><b>2</b><span>End-to-end projects</span></div>
       <div class="m"><b>1</b><span>Live public dashboard</span></div>
       <div class="m"><b>DP-900</b><span>Azure Data Fundamentals</span></div>
@@ -407,7 +407,7 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
           <div class="proj-title-block">
             <span class="tag">Live dashboard</span>
             <h3>South African Mobile Banking Benchmarking</h3>
-            <p><strong>The question:</strong> If a new challenger bank entered South Africa, what would it need to get right to earn customers’ trust? I examined 2,500 public Google Play reviews across five banking-app cohorts to understand what customers value, where their experiences break down, and which pain points create an opportunity for a new entrant. The goal was not simply to score the apps, but to turn customer feedback into a practical launch playbook.</p>
+            <p><strong>The question:</strong> What frustrates mobile banking users in South Africa, which app updates trigger complaint spikes, and how do peers compare? I analysed 100,000 public Google Play reviews (20,000 per anonymised bank group, Nov 2020 to Dec 2026) to pair star ratings with written review sentiment and turn raw feedback into prioritised product and release recommendations.</p>
           </div>
 
           <div class="actions">
@@ -427,23 +427,23 @@ footer{padding:34px 0;text-align:center;color:var(--muted);font-size:.85rem;bord
 
       <div class="proj-body">
         <div class="story-grid" aria-label="Project investigation">
-          <div class="story-card"><span class="story-label">The business question</span><p>What should a new challenger bank prioritise if it wants to earn trust in South Africa’s mobile-banking market?</p></div>
-          <div class="story-card"><span class="story-label">How I investigated it</span><p>I collected public app reviews, organised them into a four-table MySQL schema, then combined sentiment scoring, cohort comparisons and topic modelling to examine customer experience.</p></div>
-          <div class="story-card"><span class="story-label">What the evidence showed</span><p>The five cohorts differed in customer ratings, while <strong>164 rating-text mismatches</strong> highlighted cases where the written review and star score told different stories. Login, compatibility and post-update problems emerged as recurring themes.</p></div>
-          <div class="story-card"><span class="story-label">Why it matters</span><p>The analysis turns customer feedback into practical launch considerations, including a proposed crash-free-session guardrail of at least <strong>99.5%</strong> and a focus on reliability issues that can undermine trust.</p></div>
+          <div class="story-card"><span class="story-label">The business question</span><p>What frustrates users most across South Africa’s mobile banking apps, which app updates trigger complaint spikes, and where do banks lag behind the leader?</p></div>
+          <div class="story-card"><span class="story-label">How I investigated it</span><p>I built a validated 100,000-review pipeline (10/10 automated checks passed), stored reviews in a normalised four-table MySQL schema, and analysed cohorts across a fair shared 5-bank overlap window (Jun 2024 to Dec 2026, 69,991 rows) using VADER sentiment and Kruskal-Wallis tests.</p></div>
+          <div class="story-card"><span class="story-label">What the evidence showed</span><p>Bank E leads at <strong>4.62 / 5</strong> (6.47% low ratings) vs Bank D at <strong>3.77 / 5</strong> (27.43%). Nine of ten bank pairs differ significantly (only C vs D is tied, p = 0.9260), while <strong>6,522 mismatches</strong> (6.52%) and <strong>1,316 compound complaints</strong> expose hidden friction.</p></div>
+          <div class="story-card"><span class="story-label">Why it matters</span><p>Star averages alone hide real faults: broken updates spiked to <strong>67–69% low ratings</strong> (v3.39.2, v3.1.5, v3.1.7). The 6-tab dashboard recommends staged rollouts (5% → 25% → 100%), &ge;99.5% crash-free sessions, and weekly triage of flagged feedback.</p></div>
         </div>
 
         <div class="res">
-          <div><b>2,500</b><span>Reviews across 5 cohorts</span></div>
-          <div><b>3.55</b><span>Lowest rating (Bank D) vs 4.22 best</span></div>
-          <div><b>164</b><span>Rating-text mismatches flagged</span></div>
+          <div><b>100,000</b><span>Reviews (20,000 per cohort)</span></div>
+          <div><b>3.77 vs 4.62</b><span>Lowest (Bank D) vs best (Bank E)</span></div>
+          <div><b>6,522</b><span>Mismatched reviews flagged (6.52%)</span></div>
         </div>
 
         <ul class="pts">
-          <li>Collected reviews with <code>google-play-scraper</code>, stored in a four-table MySQL schema with zero orphan records.</li>
-          <li>Scored sentiment with VADER and tested cohort differences with permutation tests and bootstrap confidence intervals.</li>
-          <li>Used TF-IDF + NMF topic modelling to surface login, compatibility and post-update failures.</li>
-          <li>Proposed launch guardrails, such as crash-free sessions of at least 99.5%.</li>
+          <li>Scaled the pipeline to 100,000 Google Play reviews (Nov 2020 to Dec 2026) with a 4-table MySQL schema and advanced SQL (CTEs, <code>RANK</code>, <code>LAG</code>, rolling 3-month <code>AVG</code>) passing 10/10 automated checks.</li>
+          <li>Scored review tone with VADER and ran Kruskal-Wallis tests with Holm-Bonferroni correction across cohorts and the 69,991-row shared overlap window.</li>
+          <li>Identified 2,280 high-star complaints with negative wording, 4,242 low-star reviews with positive wording, and 1,316 compound Stability + Security complaints.</li>
+          <li>Shipped a 6-tab interactive Streamlit dashboard (Executive Overview, Trends &amp; Goals, Friction &amp; Releases, Mismatched Reviews, Recommendations, Review Explorer), PDF reports, and a 14-slide stakeholder deck.</li>
         </ul>
 
         <div class="chips">
